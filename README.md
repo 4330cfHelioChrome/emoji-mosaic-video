@@ -19,3 +19,6 @@ Web Workers do not load from `file://`, so serve the folder: `python3 -m http.se
 
 ## Performance
 Matching runs in a Web Worker so the page stays responsive. Frames are skipped while the worker is busy. Static test image at 16px tiles: ~60 fps.
+
+## Deploy
+Pushing to `main` runs `.github/workflows/pages.yml`, which publishes the site to GitHub Pages (Settings > Pages > Source: GitHub Actions).

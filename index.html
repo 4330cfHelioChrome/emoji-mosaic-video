@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emoji Mosaic Video</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Emoji Mosaic Video</h1>
+    <p>Rebuild any image, GIF, video or webcam feed out of emoji.</p>
+  </header>
+
+  <section class="controls">
+    <label class="btn">Choose file
+      <input id="file" type="file" accept="image/*,video/*" hidden>
+    </label>
+    <button id="cam">Webcam</button>
+    <button id="play">Pause</button>
+    <button id="snap">Save PNG</button>
+    <button id="rec">Start recording</button>
+
+    <label>Tile size <span id="tileVal">16</span>px
+      <input id="tile" type="range" min="8" max="48" value="16">
+    </label>
+    <label>Output width <span id="widthVal">960</span>px
+      <input id="width" type="range" min="320" max="1920" step="40" value="960">
+    </label>
+  </section>
+
+  <p id="status">Loading emoji palette...</p>
+  <canvas id="out"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

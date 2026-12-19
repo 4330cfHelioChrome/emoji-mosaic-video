@@ -7,7 +7,8 @@ Web Workers do not load from `file://`, so serve the folder: `python3 -m http.se
 
 ## Files
 - `index.html` - page layout and controls
-- `style.css` - styling
+- `style.css` - styling (dark theme, responsive)
+- `favicon.svg` - tab icon
 - `app.js` - palette building, frame capture, drawing, recording
 - `worker.js` - Web Worker: nearest-emoji matching off the main thread (early-exit distance + quantized-color cache)
 
@@ -15,7 +16,7 @@ Web Workers do not load from `file://`, so serve the folder: `python3 -m http.se
 - Emoji palette (~1300 glyphs) built at load; each emoji is fingerprinted by the average color of its 4 quadrants
 - Input: image, GIF, video file, webcam
 - Controls: tile size, output width, pause/play
-- Output: live canvas, PNG snapshot, WebM recording
+- Output: live canvas, PNG snapshot, MP4 recording (WebM fallback where MP4 is unsupported, e.g. Firefox)
 
 ## Performance
 Matching runs in a Web Worker so the page stays responsive. Frames are skipped while the worker is busy. Static test image at 16px tiles: ~60 fps.

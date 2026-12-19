@@ -138,29 +138,44 @@ $('play').onclick = () => {
   $('play').textContent = playing ? 'Pause' : 'Play';
   if (source && source.tagName === 'VIDEO' && !source.srcObject) playing ? source.play() : source.pause();
 };
-$('tile').oninput = e => { tile = +e.target.value; $('tileVal').textContent = tile; };
-$('width').oninput = e => { outW = +e.target.value; $('widthVal').textContent = outW; };
+$('tile').oninput = e => { tile = +e.target.value; $('tileVal').value = tile; };
+$('width').oninput = e => { outW = +e.target.value; $('widthVal').value = outW; };
 
 $('snap').onclick = () => {
   const a = document.createElement('a');
   a.download = 'emoji-mosaic.png'; a.href = out.toDataURL('image/png'); a.click();
 };
 
+// Prefer MP4 (Chrome 126+, Safari); fall back to WebM (Firefox, older Chrome).
+function pickFormat() {
+  const options = [
+    ['video/mp4;codecs=avc1', 'mp4'], ['video/mp4', 'mp4'],
+    ['video/webm;codecs=vp9', 'webm'], ['video/webm', 'webm'],
+  ];
+  for (const [mime, ext] of options) if (MediaRecorder.isTypeSupported(mime)) return { mime, ext };
+  return null;
+}
+
 let recorder, chunks = [];
 $('rec').onclick = () => {
+  const btn = $('rec');
   if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+  const fmt = pickFormat();
+  if (!fmt) { status.textContent = 'Recording is not supported in this browser.'; return; }
   chunks = [];
-  recorder = new MediaRecorder(out.captureStream(30), { mimeType: 'video/webm' });
-  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder = new MediaRecorder(out.captureStream(30), { mimeType: fmt.mime, videoBitsPerSecond: 8e6 });
+  recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
   recorder.onstop = () => {
     const a = document.createElement('a');
-    a.download = 'emoji-mosaic.webm';
-    a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+    a.download = `emoji-mosaic.${fmt.ext}`;
+    a.href = URL.createObjectURL(new Blob(chunks, { type: fmt.mime.split(';')[0] }));
     a.click();
-    $('rec').textContent = 'Start recording';
+    btn.textContent = 'Record'; btn.classList.remove('recording');
+    status.textContent = `Saved emoji-mosaic.${fmt.ext}`;
   };
   recorder.start();
-  $('rec').textContent = 'Stop & save';
+  btn.textContent = 'Stop & save'; btn.classList.add('recording');
+  status.textContent = `Recording as ${fmt.ext.toUpperCase()}... (keep tile size and width unchanged while recording)`;
 };
 
 // ---------- 5. Start ----------

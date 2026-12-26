@@ -7,7 +7,7 @@ Web Workers do not load from `file://`, so serve the folder: `python3 -m http.se
 
 ## Files
 - `index.html` - page layout and controls
-- `style.css` - styling (dark theme, responsive)
+- `style.css` - styling (responsive). Dark theme shared with [Starblast Ship Studio](https://github.com/4330cfHelioChrome/starblast-ship-studio): square panels, thin borders, IBM Plex Sans (served from `vendor/fonts/`, SIL OFL).
 - `favicon.svg` - tab icon
 - `app.js` - palette building, frame capture, drawing, recording
 - `worker.js` - Web Worker: nearest-emoji matching off the main thread (early-exit distance + quantized-color cache)
